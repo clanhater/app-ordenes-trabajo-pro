@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getOrdenesDeTrabajo } from '../firebase/api';
-import { OrdenDeTrabajo } from '../types';
+import type { OrdenDeTrabajo } from '../types';
 import OrdenCard from '../components/OrdenCard';
 import Modal from '../components/Modal'; // <-- Importar Modal
 import OrdenDetalle from '../components/OrdenDetalle'; // <-- Importar nuestro nuevo componente

@@ -1,4 +1,4 @@
-import { OrdenDeTrabajo, Servicio } from '../types';
+import type { OrdenDeTrabajo, Servicio } from '../types';
 import { useState, useEffect } from 'react';
 import { getServicios } from '../firebase/api'; // Necesitaremos esto para obtener los detalles de los servicios
 import './Preview.css'; // Reutilizamos los estilos

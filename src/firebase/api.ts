@@ -1,7 +1,7 @@
 // Importa todo lo necesario de firestore
 import { collection, getDocs, addDoc, doc, updateDoc, deleteDoc, getDoc, query, orderBy } from "firebase/firestore";
 import { db } from "./config";
-import { Cliente, Servicio, Empleado, OrdenDeTrabajo } from "../types";
+import type { Cliente, Servicio, Empleado, OrdenDeTrabajo } from "../types";
 
 
 const clientesCollection = collection(db, "clientes");

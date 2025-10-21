@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Cliente, Servicio, ReporteDiarioFila, ServicioFila, OrdenDeTrabajo, Empleado } from '../types';
+import type { Cliente, Servicio, ReporteDiarioFila, ServicioFila, OrdenDeTrabajo, Empleado } from '../types';
 import { getClientes, getServicios, getEmpleado, addOrdenDeTrabajo } from '../firebase/api';
 import Modal from '../components/Modal';
 import OrdenPreview from '../components/OrdenPreview';

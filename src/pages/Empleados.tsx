@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getEmpleado, updateEmpleado } from '../firebase/api';
-import { Empleado } from '../types';
+import type { Empleado } from '../types';
 import '../components/Form.css'; // Reutilizamos los estilos del formulario
 
 // Creamos un tipo para los datos del formulario, excluyendo el ID

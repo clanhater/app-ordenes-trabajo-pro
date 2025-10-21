@@ -1,4 +1,4 @@
-import { OrdenDeTrabajo } from '../types';
+import type { OrdenDeTrabajo } from '../types';
 
 interface OrdenCardProps {
   orden: OrdenDeTrabajo;

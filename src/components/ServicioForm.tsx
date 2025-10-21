@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Servicio } from '../types';
+import type { Servicio } from '../types';
 import './Form.css';
 
 type ServicioSinId = Omit<Servicio, 'id'>;

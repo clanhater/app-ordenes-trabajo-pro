@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getClientes, addCliente, updateCliente, deleteCliente } from "../firebase/api";
-import { Cliente } from "../types";
+import type { Cliente } from "../types";
 import Modal from "../components/Modal";
 import ClienteForm from "../components/ClienteForm";
 

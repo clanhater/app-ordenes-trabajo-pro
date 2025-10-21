@@ -1,4 +1,4 @@
-import { OrdenDeTrabajo } from "../types";
+import type { OrdenDeTrabajo } from "../types";
 import './Preview.css'; // Crearemos este archivo
 
 interface OrdenPreviewProps {

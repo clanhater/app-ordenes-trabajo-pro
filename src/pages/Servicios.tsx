@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getServicios, addServicio, updateServicio, deleteServicio } from "../firebase/api";
-import { Servicio } from "../types";
+import type { Servicio } from "../types";
 import Modal from "../components/Modal";
 import ServicioForm from "../components/ServicioForm";
 

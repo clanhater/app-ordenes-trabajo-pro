@@ -55,7 +55,7 @@ export interface OrdenDeTrabajo {
   descripcion: string;
   
   reporteDiario: Omit<ReporteDiarioFila, 'id'>[]; // No necesitamos el id de la fila
-  servicios: Omit<ServicioFila, 'id' | 'codigo' | 'nombre' | 'um' | 'precio'>[]; // Solo guardamos el id del servicio y la cantidad
+  servicios: { servicioId: string; cantidad: number }[];
   
   totalImporte: number;
 }
