@@ -1,0 +1,219 @@
+/* --- ESTILOS GLOBALES Y RESET --- */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background-color: #f0f2f5;
+  color: #333;
+}
+
+/* --- ESTILOS MOBILE-FIRST (POR DEFECTO) --- */
+
+/* Layout Principal */
+.app-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 260px;
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 20px;
+  box-sizing: border-box;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease-in-out;
+  z-index: 2000;
+}
+.sidebar.open {
+  transform: translateX(0);
+}
+.sidebar h2 { text-align: center; margin-top: 0; }
+.sidebar nav ul { list-style: none; padding: 0; }
+.sidebar nav li { margin: 15px 0; }
+.sidebar nav a { color: #ecf0f1; text-decoration: none; font-size: 1.1em; display: block; padding: 10px; border-radius: 5px; transition: background-color 0.2s; }
+.sidebar nav a:hover { background-color: #34495e; }
+
+.main-content {
+  width: 100%;
+  padding: 20px 15px;
+  box-sizing: border-box;
+}
+
+/* Botón de Menú Móvil */
+.menu-toggle {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  background: #2c3e50;
+  color: white;
+  border: none;
+  font-size: 24px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  z-index: 3000;
+  cursor: pointer;
+}
+h1 {
+  margin-top: 60px; /* Espacio para el botón de menú */
+  margin-bottom: 20px;
+}
+
+/* --- Componentes --- */
+input, select, textarea, button {
+  font-size: 16px; /* Mejor usabilidad en móvil */
+}
+
+/* Botones genéricos */
+.btn-agregar { background-color: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 1rem; margin-bottom: 20px; width: 100%; box-sizing: border-box; }
+.btn-agregar:hover { background-color: #0056b3; }
+
+/* Formularios */
+.form-wrapper, .nueva-orden-container, .form-section {
+  width: 100%;
+  box-sizing: border-box;
+}
+.form-wrapper .form-container, .form-section {
+  background-color: white; padding: 20px; border-radius: 8px; margin-bottom: 30px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.form-wrapper h2, .form-section h3 {
+  margin-top: 0; border-bottom: 1px solid #eee; padding-bottom: 10px; color: #0056b3;
+}
+
+/* Tarjetas de Órdenes */
+.ordenes-lista {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+.orden-card { background-color: white; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex; flex-direction: column; }
+.orden-card-header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background-color: #f8f9fa; border-bottom: 1px solid #eee; border-radius: 8px 8px 0 0; }
+.orden-card-header h3 { margin: 0; font-size: 1.1rem; }
+.orden-card-body { padding: 20px; flex-grow: 1; }
+.orden-card-body p { margin: 0 0 10px 0; }
+.orden-card-footer { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; border-top: 1px solid #eee; font-size: 1.2rem; }
+.btn-ver-detalles { background-color: #6c757d; color: white; padding: 8px 15px; border: none; border-radius: 5px; cursor: pointer; }
+
+
+/* --- TABLAS RESPONSIVAS (TÉCNICA DE APILADO) --- */
+.tabla-datos {
+  border: none;
+  width: 100%;
+}
+.tabla-datos thead {
+  display: none;
+}
+.tabla-datos tr {
+  display: block;
+  margin-bottom: 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  padding: 15px;
+  border: 1px solid #ddd;
+}
+.tabla-datos td {
+  display: block;
+  text-align: right;
+  border-bottom: 1px solid #eee;
+  padding: 10px 0;
+}
+.tabla-datos td:last-child {
+  border-bottom: none;
+}
+.tabla-datos td::before {
+  content: attr(data-label);
+  float: left;
+  font-weight: bold;
+  margin-right: 10px;
+  color: #333;
+}
+.tabla-datos td.acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.tabla-datos td.acciones::before {
+  display: none; /* La etiqueta no tiene sentido en la fila de acciones */
+}
+.tabla-datos button {
+  margin-right: 0; padding: 8px 12px; border: none; border-radius: 4px; cursor: pointer; color: white; font-weight: bold;
+}
+.btn-editar { background-color: #ffc107; }
+.btn-eliminar { background-color: #dc3545; }
+
+
+/* --- ESTILOS PARA TABLET Y SUPERIORES (min-width: 768px) --- */
+@media (min-width: 768px) {
+  .app-container {
+    flex-direction: row;
+  }
+  .sidebar {
+    position: static;
+    transform: translateX(0);
+    width: 240px;
+  }
+  .main-content {
+    flex-grow: 1;
+    padding: 30px;
+  }
+  .menu-toggle {
+    display: none;
+  }
+  h1 {
+    margin-top: 0;
+  }
+  .btn-agregar {
+    width: auto; /* El botón de añadir ya no ocupa todo el ancho */
+  }
+
+  /* Restauramos el aspecto de tabla en escritorio */
+  .tabla-datos {
+    border-collapse: collapse;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  .tabla-datos thead {
+    display: table-header-group;
+  }
+  .tabla-datos tr {
+    display: table-row;
+    margin-bottom: 0;
+    padding: 0;
+    box-shadow: none;
+    border: none;
+  }
+  .tabla-datos td {
+    display: table-cell;
+    text-align: left;
+    border: 1px solid #ddd;
+    padding: 12px 15px;
+  }
+  .tabla-datos td::before {
+    display: none;
+  }
+  .tabla-datos tbody tr:nth-of-type(even) {
+    background-color: #f3f3f3;
+  }
+  .tabla-datos th {
+    background-color: #f8f9fa;
+    font-weight: bold;
+    border: 1px solid #ddd;
+    padding: 12px 15px;
+    text-align: left;
+  }
+  .tabla-datos td.acciones {
+    display: table-cell;
+  }
+  .tabla-datos button {
+    margin-right: 5px;
+  }
+
+  /* Otros ajustes para escritorio */
+  .form-wrapper { max-width: 600px; }
+  .ordenes-lista {
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  }
+}

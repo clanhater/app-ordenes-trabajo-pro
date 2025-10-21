@@ -1,0 +1,8 @@
+.form-container { display: flex; flex-direction: column; gap: 15px; } 
+.form-group { display: flex; flex-direction: column; } 
+.form-group label { margin-bottom: 5px; font-weight: bold; } 
+.form-group input { padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem; } 
+.form-actions { margin-top: 15px; display: flex; justify-content: flex-end; gap: 10px; } 
+.form-actions button { padding: 10px 20px; border-radius: 5px; border: none; cursor: pointer; font-weight: bold; } 
+.btn-guardar { background-color: #28a745; color: white; } 
+.btn-cancelar { background-color: #6c757d; color: white; }

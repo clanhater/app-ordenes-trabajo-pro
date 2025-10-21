@@ -1,0 +1,19 @@
+.preview-container {
+  font-size: 0.9rem;
+}
+.preview-seccion {
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px dashed #ccc;
+}
+.preview-seccion:last-child {
+  border-bottom: none;
+}
+.tabla-preview {
+  width: 100%;
+  border-collapse: collapse;
+}
+.tabla-preview td, .tabla-preview th {
+  border: 1px solid #eee;
+  padding: 5px;
+}
